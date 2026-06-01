@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftPanel | Корпоративтік панель</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- 3D геометриялық фон фигуралары -->
+<div class="bg-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+    <div class="shape shape-4"></div>
+    <div class="shape shape-5"></div>
+    <div class="shape shape-6"></div>
+</div>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+    <aside class="sidebar glass-card">
+    <div class="sidebar-logo">
+        <i class="fas fa-cube"></i> SoftPanel
+    </div>
+    <nav class="sidebar-nav">
+        <!-- Барлығына: Дашборд -->
+        <a href="/dashboard" class="nav-item {% if request.path == '/dashboard' %}active{% endif %}">
+            <i class="fas fa-th-large"></i> Дашборд
+        </a>
+
+        {% if session.get('role') in ['ADMIN', 'HR'] %}
+<a href="/users" class="nav-item {% if '/users' in request.path %}active{% endif %}">
+    <i class="fas fa-users"></i> Қызметкерлер
+</a>
+{% endif %}
+
+        <!-- ADMIN және HR-ға -->
+        {% if session.get('role') in ['ADMIN', 'HR'] %}
+        <a href="/mood" class="nav-item {% if '/mood' in request.path %}active{% endif %}">
+            <i class="fas fa-smile"></i> Көңіл-күй
+        </a>
+        <a href="/feedback" class="nav-item {% if '/feedback' in request.path %}active{% endif %}">
+            <i class="fas fa-comment-dots"></i> Пікірлер
+        </a>
+        {% endif %}
+
+        <!-- STAFF-қа -->
+        {% if session.get('role') == 'STAFF' %}
+        <a href="/mood" class="nav-item {% if '/mood' in request.path %}active{% endif %}">
+            <i class="fas fa-smile"></i> Менің көңіл-күйім
+        </a>
+        {% endif %}
+
+        <!-- Барлығына: Тапсырмалар -->
+        <a href="/tasks" class="nav-item {% if '/tasks' in request.path %}active{% endif %}">
+            <i class="fas fa-tasks"></i> Тапсырмалар
+        </a>
+
+        <!-- Барлығына: Күнтізбе -->
+        <a href="/calendar" class="nav-item {% if '/calendar' in request.path %}active{% endif %}">
+            <i class="fas fa-calendar-alt"></i> Күнтізбе
+        </a>
+
+        <!-- ADMIN және HR-ға -->
+        {% if session.get('role') in ['ADMIN', 'HR'] %}
+        <a href="/hr" class="nav-item {% if '/hr' in request.path %}active{% endif %}">
+            <i class="fas fa-file-pdf"></i> HR Құжаттар
+        </a>
+        <a href="/heatmap" class="nav-item {% if '/heatmap' in request.path %}active{% endif %}">
+            <i class="fas fa-fire"></i> Жылу картасы
+        </a>
+        {% endif %}
+    </nav>
+
+    <!-- Шығу (барлығына) -->
+    <div class="sidebar-footer">
+        <a href="/auth/logout" class="nav-item logout-btn">
+            <i class="fas fa-sign-out-alt"></i> Шығу
+        </a>
+    </div>
+</aside>
+        
+        <!-- Негізгі мазмұн -->
+        <main class="main-content">
+            <!-- Профиль батырмасы жоғарғы оң жақта -->
+    <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+        <a href="/profile" class="btn-primary" style="padding: 8px 16px; border-radius: 20px; font-size: 14px;">
+            <i class="fas fa-user-circle"></i> {{ session['user_name'] }}
+        </a>
+    </div>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }} fade-up">{{ message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+        
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

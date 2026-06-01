@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Тапсырмалар</h1>
+    <button class="btn-primary" onclick="document.getElementById('addTaskForm').style.display='block'">
+        + Жаңа тапсырма
+    </button>
+</div>
+
+<!-- Қосу формасы -->
+<div id="addTaskForm" class="glass-card fade-up" style="display: none; padding: 24px; margin-bottom: 24px;">
+    <h3>Жаңа тапсырма</h3>
+    <form method="POST" action="{{ url_for('tasks.add_task') }}">
+        <div class="form-group">
+            <label>Тапсырма атауы</label>
+            <input type="text" name="title" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label>Орындаушы</label>
+            <select name="assigned_to" class="form-input">
+                <option value="">-- Таңдаңыз --</option>
+                {% for u in users_data %}
+                <option value="{{ u.id }}">{{ u.full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Сипаттама</label>
+            <input type="text" name="description" class="form-input">
+        </div>
+        <div class="form-group">
+            <label>Мерзімі</label>
+            <input type="date" name="due_date" class="form-input">
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 12px;">
+            <button type="submit" class="btn-primary">Сақтау</button>
+            <button type="button" class="btn-primary" style="background: #95a5a6;" onclick="document.getElementById('addTaskForm').style.display='none'">Бас тарту</button>
+        </div>
+    </form>
+</div>
+
+<!-- Тапсырмалар кестесі -->
+<div class="glass-card fade-up" style="padding: 24px;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid rgba(179,158,255,0.2);">
+                <th style="text-align: left; padding: 12px 8px;">Тақырыбы</th>
+                <th style="text-align: left; padding: 12px 8px;">Орындаушы</th>
+                <th style="text-align: left; padding: 12px 8px;">Мерзімі</th>
+                <th style="text-align: center; padding: 12px 8px;">Статус</th>
+                <th style="text-align: center; padding: 12px 8px;">Әрекеттер</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tasks %}
+            <tr style="border-bottom: 1px solid rgba(179,158,255,0.1);">
+                <td style="padding: 10px 8px;">{{ t.title }}</td>
+                <td style="padding: 10px 8px;">{{ t.assignee_name or '—' }}</td>
+                <td style="padding: 10px 8px;">{{ t.due_date or '—' }}</td>
+                <td style="text-align: center; padding: 10px 8px;">
+                    <span class="status-badge status-{{ t.status.lower() }}">
+                        {% if t.status == 'PENDING' %}Күтілуде
+                        {% elif t.status == 'IN_PROGRESS' %}Орындалуда
+                        {% elif t.status == 'COMPLETED' %}Орындалды
+                        {% else %}Мерзімі өткен{% endif %}
+                    </span>
+                </td>
+                <td style="text-align: center; padding: 10px 8px;">
+                    <div style="display: flex; gap: 4px; justify-content: center;">
+                        <!-- Статус өзгерту -->
+                        <form method="POST" action="{{ url_for('tasks.update_status') }}" style="display:inline;">
+                            <input type="hidden" name="task_id" value="{{ t.id }}">
+                            <select name="status" class="form-input" style="width: auto; font-size: 12px; padding: 4px;">
+                                <option value="PENDING" {% if t.status == 'PENDING' %}selected{% endif %}>Күтілуде</option>
+                                <option value="IN_PROGRESS" {% if t.status == 'IN_PROGRESS' %}selected{% endif %}>Орындалуда</option>
+                                <option value="COMPLETED" {% if t.status == 'COMPLETED' %}selected{% endif %}>Орындалды</option>
+                            </select>
+                            <button type="submit" class="btn-primary" style="padding: 4px 8px; font-size: 12px;">OK</button>
+                        </form>
+                        <!-- Жою -->
+                        <form method="POST" action="{{ url_for('tasks.delete_task', task_id=t.id) }}" style="display:inline;" onsubmit="return confirm('Жоюға сенімдісіз бе?')">
+                            <button type="submit" class="btn-primary" style="background: #e74c3c; padding: 4px 8px; font-size: 12px;">🗑️</button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .status-badge {
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .status-pending { background: #ffeaa7; color: #d35400; }
+    .status-in_progress { background: #74b9ff; color: #0056b3; }
+    .status-completed { background: #55efc4; color: #006266; }
+    .status-overdue { background: #fab1a0; color: #c0392b; }
+</style>
+{% endblock %}

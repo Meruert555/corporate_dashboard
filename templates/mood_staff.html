@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Бүгінгі көңіл-күй</h1>
+    <p style="color: #5b4aa8;">{{ session['user_name'] }}, өз сезіміңізді белгілеңіз</p>
+</div>
+
+<div class="glass-card fade-up" style="max-width: 600px; margin: 0 auto; padding: 40px 32px;">
+    <form method="POST" id="mood-form">
+        <div style="display: flex; gap: 30px; justify-content: center; margin-bottom: 30px;">
+            <!-- HAPPY -->
+            <label class="mood-option">
+                <input type="radio" name="mood" value="HAPPY" {% if my_mood and my_mood.mood == 'HAPPY' %}checked{% endif %}>
+                <span class="mood-emoji">😊</span>
+                <span class="mood-label">Керемет</span>
+            </label>
+
+            <!-- NEUTRAL -->
+            <label class="mood-option">
+                <input type="radio" name="mood" value="NEUTRAL" {% if my_mood and my_mood.mood == 'NEUTRAL' %}checked{% endif %}>
+                <span class="mood-emoji">😐</span>
+                <span class="mood-label">Қалыпты</span>
+            </label>
+
+            <!-- SAD -->
+            <label class="mood-option">
+                <input type="radio" name="mood" value="SAD" {% if my_mood and my_mood.mood == 'SAD' %}checked{% endif %}>
+                <span class="mood-emoji">😔</span>
+                <span class="mood-label">Төмен</span>
+            </label>
+        </div>
+
+        <div class="form-group">
+            <label>Қосымша жазба (міндетті емес)</label>
+            <input type="text" name="note" class="form-input" placeholder="Бүгін қалай өтті?" value="{{ my_mood.note if my_mood else '' }}">
+        </div>
+
+        <button type="submit" class="btn-primary btn-full">Сақтау</button>
+    </form>
+
+    {% if my_mood %}
+    <div class="flash flash-info" style="margin-top: 20px;">
+        Бүгінгі таңдауыңыз: {{ {'HAPPY':'😊 Керемет', 'NEUTRAL':'😐 Қалыпты', 'SAD':'😔 Төмен'}.get(my_mood.mood, '') }}
+    </div>
+    {% endif %}
+</div>
+
+<style>
+    .mood-option {
+        text-align: center;
+        cursor: pointer;
+        position: relative;
+    }
+    /* Радионы көрінбейтін, бірақ әрекетке қабілетті ету */
+    .mood-option input[type="radio"] {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        cursor: pointer;
+        margin: 0;
+        z-index: 2;
+    }
+    .mood-emoji {
+        font-size: 60px;
+        display: block;
+        transition: transform 0.2s, filter 0.2s;
+        position: relative;
+        z-index: 1;
+    }
+    .mood-label {
+        font-size: 16px;
+        color: #4a3b6e;
+        margin-top: 8px;
+        display: block;
+    }
+    .mood-option:hover .mood-emoji {
+        transform: scale(1.15);
+    }
+    /* Белгіленген радио болса, эмодзи үлкейеді */
+    .mood-option input:checked + .mood-emoji {
+        transform: scale(1.25);
+        filter: drop-shadow(0 0 12px rgba(179,158,255,0.7));
+    }
+</style>
+{% endblock %}

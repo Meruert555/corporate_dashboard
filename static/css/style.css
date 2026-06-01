@@ -1,0 +1,364 @@
+/* ========== НЕГІЗГІ ПАРАМЕТРЛЕР ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f9f9fd;
+    color: #2d224c;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ========== ФОНДЫҚ 3D ГЕОМЕТРИЯ ========== */
+.bg-shapes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.shape {
+    position: absolute;
+    border-radius: 100px;      
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);  /* 3D көлем */
+}
+
+
+.shape-2 {
+    width: 1500px;
+    height: 1200px;
+    background: linear-gradient(135deg, #26c79c, #bc91df);
+    border-radius: 40%;
+    top: 55%;
+    right: -150px;
+    transform: rotate(-12deg);
+    opacity: 0.5;
+}
+
+.shape-3 {
+    width: 1320px;
+    height: 1120px;
+    background: linear-gradient(225deg, #359ec2, #7f68ae);
+    top: 1%;
+    left: -40%;
+    transform: skewX(-8deg) rotate(5deg);
+    opacity: 0.4;
+}
+
+
+
+.shape-5 {
+    width: 1200px;
+    height: 1200px;
+    background: radial-gradient(circle, #d4bfff, transparent 70%);
+    border-radius: 1000px;
+    bottom: 10%;
+    right: -10%;
+    opacity: 0.6;
+    transform: rotate(45deg);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+
+
+@keyframes floatShape {
+    0% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+    100% {
+        transform: translate(40px, -30px) rotate(5deg) scale(1.05);
+    }
+
+}
+
+
+
+/* ========== GLASSMORPHISM КАРТОЧКАЛАР ========== */
+.glass-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 16px;   /* бұрын 24px еді */
+    box-shadow: 0 8px 32px rgba(149, 117, 205, 0.12);
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 40px rgba(109, 50, 213, 0.2);
+    border-color: rgba(135, 113, 215, 0.6);
+}
+
+.stat-card {
+    padding: 32px 28px;     
+    min-height: 160px;
+}
+
+/* ========== НЕГІЗГІ КОНТЕЙНЕР ========== */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== SIDEBAR ========== */
+.sidebar {
+    width: 260px;
+    margin: 16px;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    position: sticky;
+    top: 16px;
+    height: calc(100vh - 32px);
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 700;
+    color: #180b5f;
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 16px;
+    color: #180b5f;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.nav-item i {
+    width: 20px;
+    font-size: 18px;
+    color: #180b5f;
+    transition: color 0.2s;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background: rgba(179, 158, 255, 0.15);
+    color: #5b4aa8;
+}
+
+.nav-item.active {
+    font-weight: 600;
+}
+
+.nav-item.active {
+    background: rgba(179, 158, 255, 0.15);
+    color: #5b4aa8;
+    font-weight: 600;
+}
+
+/* ========== MAIN CONTENT ========== */
+.main-content {
+    flex: 1;
+    padding: 24px;
+    margin: 16px 16px 16px 0;
+}
+
+/* ========== БАТЫРМАЛАР ========== */
+.btn-primary {
+    background: linear-gradient(135deg, #b39eff, #a78bfa);
+    border: none;
+    border-radius: 16px;
+    padding: 12px 28px;
+    color: white;
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 4px 15px rgba(179, 158, 255, 0.4);
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary:hover {
+    box-shadow: 0 6px 25px rgba(179, 158, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+/* ========== ДАШБОРД ИНДИКАТОРЛАРЫ ========== */
+.stat-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-card .label {
+    font-size: 14px;
+    color: #180b5f;
+    font-weight: 500;
+}
+
+.stat-card .value {
+    font-size: 36px;
+    font-weight: 700;
+    color: #2d224c;
+}
+
+/* ========== MOOD ТРЕКЕР ========== */
+.mood-emoji {
+    font-size: 32px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.mood-emoji:hover {
+    transform: scale(1.2);
+}
+
+/* ========== АНИМАЦИЯЛАР ========== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-up {
+    animation: fadeUp 0.6s ease forwards;
+}
+
+/* ========== АУТЕНТИФИКАЦИЯ ========== */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+}
+
+.auth-card h2 {
+    font-size: 28px;
+    margin-bottom: 32px;
+    text-align: center;
+    color: #2d224c;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: #5b4aa8;
+    font-size: 14px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid rgba(179, 158, 255, 0.4);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(10px);
+    font-size: 16px;
+    transition: border-color 0.3s;
+    outline: none;
+    color: #2d224c;
+}
+
+.form-input:focus {
+    border-color: #b39eff;
+    box-shadow: 0 0 0 3px rgba(179, 158, 255, 0.15);
+}
+
+.btn-full {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* ========== FLASH ХАБАРЛАМАЛАР ========== */
+.flash {
+    padding: 12px 20px;
+    border-radius: 14px;
+    margin-top: 20px;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.flash-success {
+    background: rgba(168, 230, 207, 0.6);
+    border: 1px solid rgba(74, 222, 128, 0.4);
+    color: #1a5c3e;
+}
+
+.flash-error {
+    background: rgba(255, 200, 200, 0.6);
+    border: 1px solid rgba(255, 100, 100, 0.4);
+    color: #7f1d1d;
+}
+
+.flash-info {
+    background: rgba(200, 220, 255, 0.6);
+    border: 1px solid rgba(100, 150, 255, 0.4);
+    color: #1e3a5f;
+}
+
+/* ========== PAGE HEADER ========== */
+.page-header {
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2d224c;
+}
+
+/* ========== SIDEBAR FOOTER (ШЫҒУ) ========== */
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid rgba(179, 158, 255, 0.2);
+}
+
+.logout-btn {
+    color: #180b5f;
+    transition: all 0.2s;
+}
+
+.logout-btn i {
+    color: #5b4aa8;
+}
+
+.logout-btn:hover {
+    background: rgba(231, 76, 60, 0.1);
+    color: #5b4aa8;
+}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Анонимді пікірлер</h1>
+</div>
+
+{% if feedbacks %}
+<div class="glass-card fade-up" style="padding: 24px;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid rgba(222, 201, 233, 0.3);">
+                <th style="text-align: left; padding: 12px 8px;">Түрі</th>
+                <th style="text-align: left; padding: 12px 8px;">Хабарлама</th>
+                <th style="text-align: left; padding: 12px 8px;">Уақыты</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for fb in feedbacks %}
+            <tr style="border-bottom: 2px solid rgba(222, 201, 233, 0.3);">
+                <td style="padding: 10px 8px;">
+                    {% if fb.type == 'SUGGESTION' %}💡 Ұсыныс
+                    {% elif fb.type == 'COMPLAINT' %}⚠️ Шағым
+                    {% else %}💡 Идея{% endif %}
+                </td>
+                <td style="padding: 10px 8px;">{{ fb.message }}</td>
+                <td style="padding: 10px 8px; color: #7c6be0; font-size: 14px;">{{ fb.created_at[:16] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div class="glass-card fade-up" style="padding: 24px; text-align: center;">
+    <p>Әзірге ешқандай пікір жоқ.</p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Сәлем, {{ session['user_name'] }} 👋</h1>
+    <p style="color: #180b5f;">Бүгінгі күніңіз сәтті өтсін!</p>
+</div>
+
+<!-- 5 панель -->
+<div class="stat-cards">
+    <!-- 1. Бүгінгі көңіл-күй -->
+    <div class="glass-card stat-card fade-up" style="animation-delay: 0.1s">
+        <span class="label">😊 Бүгінгі көңіл-күй</span>
+        {% if my_mood %}
+        <span class="value" style="font-size: 48px;">
+            {% if my_mood == 'HAPPY' %}😊
+            {% elif my_mood == 'NEUTRAL' %}😐
+            {% else %}😔{% endif %}
+        </span>
+        <span style="font-size: 14px; color: #5b4aa8;">
+            {% if my_mood == 'HAPPY' %}Керемет
+            {% elif my_mood == 'NEUTRAL' %}Қалыпты
+            {% else %}Төмен{% endif %}
+        </span>
+        {% else %}
+        <span class="value" style="font-size: 48px;">❓</span>
+        <a href="/mood" class="btn-primary" style="display: inline-block; margin-top: 12px; padding: 8px 20px; font-size: 14px;">Көңіл-күйді енгізу</a>
+        {% endif %}
+    </div>
+
+    <!-- 2. Менің тапсырмаларым -->
+    <div class="glass-card stat-card fade-up" style="animation-delay: 0.2s">
+        <span class="label"> Менің тапсырмаларым</span>
+        <span class="value">{{ task_stats.total }}</span>
+        <span style="font-size: 14px; color: #5b4aa8;">
+            ✅ {{ task_stats.completed }} орындалды &nbsp;|&nbsp; ⏳ {{ task_stats.pending }} күтілуде
+        </span>
+    </div>
+
+    <!-- 3. Мерзімі жақын -->
+    <div class="glass-card stat-card fade-up" style="animation-delay: 0.3s">
+        <span class="label"> Мерзімі жақын</span>
+        <span class="value">{{ task_stats.due_soon }}</span>
+        <span style="font-size: 14px; color: #e67e22;">3 күн ішінде</span>
+    </div>
+
+    <!-- 4. Пікір қалдыру -->
+    <div class="glass-card stat-card fade-up" style="animation-delay: 0.4s">
+        <span class="label">💡 Пікір немесе идея</span>
+        <span class="value" style="font-size: 24px;">Анонимді</span>
+        <a href="/feedback" class="btn-primary" style="display: inline-block; margin-top: 12px; padding: 8px 20px; font-size: 14px;">Пікір қалдыру</a>
+    </div>
+
+    <!-- 5. QR Картам -->
+    <div class="glass-card stat-card fade-up" style="animation-delay: 0.5s">
+        <span class="label"> QR Картам</span>
+        {% if qr_code %}
+        <a href="{{ url_for('users.view_qr', user_id=session['user_id']) }}" target="_blank" class="btn-primary" style="display: inline-block; margin-top: 12px; padding: 8px 20px; font-size: 14px;">QR-ды көру</a>
+        {% else %}
+        <span style="color: #95a5a6;">QR әлі жасалмаған</span>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Соңғы тапсырмалар -->
+{% if recent_tasks %}
+<div class="glass-card fade-up" style="padding: 24px; margin-top: 20px; animation-delay: 0.6s;">
+    <h3>📌 Соңғы тапсырмалар</h3>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 12px;">
+        <tbody>
+            {% for t in recent_tasks %}
+            <tr style="border-bottom: 1px solid rgba(179,158,255,0.1);">
+                <td style="padding: 10px 8px;">{{ t.title }}</td>
+                <td style="padding: 10px 8px; text-align: right;">
+                    <span class="status-badge status-{{ t.status.lower() }}">
+                        {% if t.status == 'PENDING' %}Күтілуде
+                        {% elif t.status == 'IN_PROGRESS' %}Орындалуда
+                        {% elif t.status == 'COMPLETED' %}Орындалды
+                        {% else %}Мерзімі өткен{% endif %}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+<style>
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .status-pending { background: #ffeaa7; color: #d35400; }
+    .status-in_progress { background: #74b9ff; color: #0056b3; }
+    .status-completed { background: #55efc4; color: #006266; }
+    .status-overdue { background: #fab1a0; color: #c0392b; }
+</style>
+{% endblock %}

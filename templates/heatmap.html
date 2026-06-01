@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Жылдық белсенділік жылу картасы</h1>
+    <p style="color: #7c6be0;">Соңғы 365 күндегі тапсырмалар белсенділігі</p>
+</div>
+
+<div class="glass-card fade-up" style="padding: 32px; overflow-x: auto;">
+    <div id="heatmap-container" style="min-height: 200px; text-align: center;"></div>
+</div>
+
+<div class="glass-card fade-up" style="padding: 20px; margin-top: 20px; display: flex; align-items: center; gap: 12px; justify-content: center;">
+    <span style="font-size: 13px;">Аз</span>
+    <span style="display: inline-block; width: 16px; height: 16px; background: #e0e0e0; border-radius: 3px;"></span>
+    <span style="display: inline-block; width: 16px; height: 16px; background: #c4b5fd; border-radius: 3px;"></span>
+    <span style="display: inline-block; width: 16px; height: 16px; background: #8b5cf6; border-radius: 3px;"></span>
+    <span style="display: inline-block; width: 16px; height: 16px; background: #5b21b6; border-radius: 3px;"></span>
+    <span style="font-size: 13px;">Көп</span>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    fetch('/tasks/api/heatmap')
+        .then(response => response.json())
+        .then(data => {
+            console.log('Heatmap data:', data);
+            const container = document.getElementById('heatmap-container');
+            container.innerHTML = '';
+
+            if (Object.keys(data).length === 0) {
+                container.innerHTML = '<p style="padding: 40px; color: #95a5a6;">Деректер жоқ. Алдымен тапсырмалар қосыңыз.</p>';
+                return;
+            }
+
+            const today = new Date();
+            const oneYearAgo = new Date(today);
+            oneYearAgo.setFullYear(today.getFullYear() - 1);
+
+            const table = document.createElement('table');
+            table.style.borderSpacing = '3px';
+            table.style.margin = '0 auto';
+            table.style.borderCollapse = 'separate';
+
+            // Дүйсенбіден бастаймыз
+            const cols = 7;
+            const dayNames = ['Дс', 'Сс', 'Ср', 'Бс', 'Жм', 'Сб', 'Жс'];
+
+            // Баған атаулары
+            const headerRow = document.createElement('tr');
+            headerRow.innerHTML = '<td></td>' + dayNames.map(d => `<td style="font-size: 11px; text-align: center; color: #7c6be0;">${d}</td>`).join('');
+            table.appendChild(headerRow);
+
+            let currentDate = new Date(oneYearAgo);
+            // Дүйсенбіге дейін артқа жылжытамыз
+            while (currentDate.getDay() !== 1) {
+                currentDate.setDate(currentDate.getDate() - 1);
+            }
+
+            // Апталар бойынша жүреміз
+            while (currentDate <= today) {
+                const tr = document.createElement('tr');
+                const weekLabel = document.createElement('td');
+                weekLabel.style.fontSize = '10px';
+                weekLabel.style.color = '#95a5a6';
+                weekLabel.style.paddingRight = '8px';
+                weekLabel.textContent = '';
+                tr.appendChild(weekLabel);
+
+                for (let j = 0; j < cols; j++) {
+                    const td = document.createElement('td');
+                    const dateStr = currentDate.toISOString().split('T')[0];
+                    const count = data[dateStr] || 0;
+
+                    td.style.width = '16px';
+                    td.style.height = '16px';
+                    td.style.borderRadius = '3px';
+                    td.style.backgroundColor = getHeatColor(count);
+                    td.title = `${dateStr}: ${count} тапсырма`;
+
+                    if (count > 0) {
+                        td.style.cursor = 'pointer';
+                    }
+
+                    tr.appendChild(td);
+                    currentDate.setDate(currentDate.getDate() + 1);
+                }
+                table.appendChild(tr);
+            }
+            container.appendChild(table);
+        })
+        .catch(error => {
+            console.error('Heatmap қатесі:', error);
+            document.getElementById('heatmap-container').innerHTML = '<p style="padding: 40px; color: #e74c3c;">Деректерді жүктеу мүмкін болмады. Сервер іске қосылғанын тексеріңіз.</p>';
+        });
+
+    function getHeatColor(count) {
+        if (count === 0) return '#e0e0e0';
+        if (count === 1) return '#c4b5fd';
+        if (count <= 3) return '#8b5cf6';
+        return '#5b21b6';
+    }
+});
+</script>
+{% endblock %}

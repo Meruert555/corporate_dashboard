@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Профиль</h1>
+</div>
+
+<div class="glass-card fade-up" style="max-width: 600px; margin: 0 auto; padding: 32px;">
+    <h3>Жеке ақпарат</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="update_info">
+        <div class="form-group">
+            <label>Аты-жөні</label>
+            <input type="text" name="full_name" class="form-input" value="{{ user.full_name }}" required>
+        </div>
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" class="form-input" value="{{ user.email }}" required>
+        </div>
+        <button type="submit" class="btn-primary">Сақтау</button>
+    </form>
+
+    <hr style="margin: 32px 0; border-color: rgba(179,158,255,0.2);">
+
+    <h3>Құпиясөз өзгерту</h3>
+    <form method="POST">
+        <input type="hidden" name="action" value="change_password">
+        <div class="form-group">
+            <label>Ескі құпиясөз</label>
+            <input type="password" name="old_password" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label>Жаңа құпиясөз</label>
+            <input type="password" name="new_password" class="form-input" required>
+        </div>
+        <button type="submit" class="btn-primary">Өзгерту</button>
+    </form>
+</div>
+{% endblock %}

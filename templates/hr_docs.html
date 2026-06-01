@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>HR анықтамалары</h1>
+</div>
+
+<div class="glass-card fade-up" style="max-width: 600px; margin: 0 auto; padding: 32px;">
+    <h3>Анықтама құру</h3>
+    <form method="POST">
+        <div class="form-group">
+            <label>Қызметкер</label>
+            <select name="user_id" class="form-input" required>
+                <option value="">-- Таңдаңыз --</option>
+                {% for u in users %}
+                <option value="{{ u.id }}">{{ u.full_name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Анықтама түрі</label>
+            <select name="cert_type" class="form-input" required>
+                <option value="WORK">Жұмыс орнынан</option>
+                <option value="SALARY">Жалақы туралы</option>
+                <option value="VACATION">Демалыс туралы</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Күні</label>
+            <input type="date" name="cert_date" class="form-input" value="{{ today }}">  
+        </div>
+        <button type="submit" class="btn-primary btn-full">PDF құру және жүктеу</button>
+    </form>
+</div>
+{% endblock %}

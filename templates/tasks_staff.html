@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header fade-up">
+    <h1>Менің тапсырмаларым</h1>
+</div>
+
+<div class="glass-card fade-up" style="padding: 24px;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 2px solid rgba(179,158,255,0.2);">
+                <th style="text-align: left; padding: 12px 8px;">Тақырыбы</th>
+                <th style="text-align: left; padding: 12px 8px;">Мерзімі</th>
+                <th style="text-align: center; padding: 12px 8px;">Статус</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tasks %}
+            <tr style="border-bottom: 1px solid rgba(179,158,255,0.1);">
+                <td style="padding: 10px 8px;">{{ t.title }}</td>
+                <td style="padding: 10px 8px;">{{ t.due_date or '—' }}</td>
+                <td style="padding: 10px 8px; text-align: center;">
+                    <span class="status-badge status-{{ t.status.lower() }}">{{ t.status }}</span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<style>
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .status-pending { background: #ffeaa7; color: #d35400; }
+    .status-in_progress { background: #74b9ff; color: #0056b3; }
+    .status-completed { background: #55efc4; color: #006266; }
+    .status-overdue { background: #fab1a0; color: #c0392b; }
+</style>
+{% endblock %}
